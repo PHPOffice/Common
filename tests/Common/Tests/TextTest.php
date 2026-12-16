@@ -47,6 +47,15 @@ class TextTest extends TestCase
         $this->assertEquals(chr(0x08), Text::controlCharacterOOXML2PHP('_x0008_'));
     }
 
+    public function testControlCharactersThroughUnitSeparatorRoundTrip(): void
+    {
+        $text = "\x14\x1B\x1F \t\n\r";
+        $escaped = "_x0014__x001B__x001F_ \t\n\r";
+
+        $this->assertSame($escaped, Text::controlCharacterPHP2OOXML($text));
+        $this->assertSame($text, Text::controlCharacterOOXML2PHP($escaped));
+    }
+
     public function testNumberFormat(): void
     {
         $this->assertEquals('2.1', Text::numberFormat(2.06, 1));
